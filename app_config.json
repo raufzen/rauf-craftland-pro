@@ -1,0 +1,7 @@
+{
+  "update_version_code": 1,
+  "update_version_name": "1.0",
+  "update_apk_url": "https://github.com/raufzen/rauf-craftland-pro/releases/latest/download/Rauf_Craftland_Pro.apk",
+  "force_update": false,
+  "update_changelog": "• Initial release of Rauf Craftland Pro\n• Craftland Map Points UDP Bot + Auto Guest Account Generator\n• Live Web UI Dashboard + Aurora Liquid Glass UI\n• 100% AES-256 RAM Encrypted Engine"
+}
