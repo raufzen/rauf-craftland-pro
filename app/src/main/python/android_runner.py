@@ -217,7 +217,7 @@ def _download_wheel(pkg_spec: str, site_dir: str, lock: threading.Lock, visited:
         return []
 
     url = f"https://pypi.org/pypi/{name}/json"
-    req = urllib.request.Request(url, headers={"User-Agent": "RaufGloryPro/5.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "RaufCraftlandPro/1.0"})
     with urllib.request.urlopen(req, timeout=12) as resp:
         meta = json.loads(resp.read().decode("utf-8"))
 
@@ -231,7 +231,7 @@ def _download_wheel(pkg_spec: str, site_dir: str, lock: threading.Lock, visited:
         log_fn(f"\033[93m[!] {name}: no pure-Python wheel (skipped)\033[0m")
         return []
 
-    wreq = urllib.request.Request(wheel_url, headers={"User-Agent": "RaufGloryPro/5.0"})
+    wreq = urllib.request.Request(wheel_url, headers={"User-Agent": "RaufCraftlandPro/1.0"})
     with urllib.request.urlopen(wreq, timeout=25) as wresp:
         whl_bytes = wresp.read()
 
@@ -605,7 +605,7 @@ def _git_clone(url: str, dest_path: str, callback) -> int:
     last_err = None
     for aurl in archive_urls:
         try:
-            req = urllib.request.Request(aurl, headers={"User-Agent": "RaufGloryPro/5.0"})
+            req = urllib.request.Request(aurl, headers={"User-Agent": "RaufCraftlandPro/1.0"})
             with urllib.request.urlopen(req, timeout=25) as resp:
                 zip_data = resp.read()
                 if zip_data:
@@ -939,7 +939,7 @@ def _exec_single_step(step: str, data_dir: str, callback) -> int:
             callback.onLog(f"\033[91m[!] Usage: {cmd_low} <url> [-o file]\033[0m")
             return 1
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "RaufGloryPro/5.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "RaufCraftlandPro/1.0"})
             with urllib.request.urlopen(req, timeout=25) as resp:
                 raw = resp.read()
             if out_file == "__auto__" or (cmd_low == "wget" and out_file is None):
@@ -1084,7 +1084,7 @@ def start_ram_bot(rgx_bytes, seed_bytes, data_dir: str, callback):
         stream = _setup_runtime_env(data_dir, callback)
         finder = None
         try:
-            callback.onLog("\033[38;5;45m[*] Decrypting Rauf Glory Pro (100% RAM)...\033[0m")
+            callback.onLog("\033[38;5;45m[*] Decrypting Rauf Craftland Pro (100% RAM)...\033[0m")
             modules = _decrypt_rgx(rgx_bytes, seed_bytes)
             if "app" not in modules:
                 raise RuntimeError("Encrypted bundle missing entry module")

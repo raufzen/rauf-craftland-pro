@@ -49,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.06"
                 android:tag="title"
-                android:text="RAUF GLORY PRO"
+                android:text="RAUF CRAFTLAND PRO"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -141,7 +141,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:tag="sub"
-                        android:text="Matches: 0"
+                        android:text="Status: IDLE"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -161,7 +161,7 @@
                         android:layout_height="wrap_content"
                         android:letterSpacing="0.06"
                         android:tag="label"
-                        android:text="ACTIVE MATCHES"
+                        android:text="TARGET MATCHES"
                         android:textColor="#A1A1AA"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -183,7 +183,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:tag="sub"
-                        android:text="Started: 0"
+                        android:text="Map: DEFAULT"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -210,7 +210,7 @@
                         android:layout_height="wrap_content"
                         android:letterSpacing="0.06"
                         android:tag="label"
-                        android:text="ONLINE BOTS"
+                        android:text="CRAFTLAND BOT"
                         android:textColor="#A1A1AA"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -252,7 +252,7 @@
                         android:layout_height="wrap_content"
                         android:letterSpacing="0.06"
                         android:tag="label"
-                        android:text="EXP GAINED"
+                        android:text="ENGINE MODE"
                         android:textColor="#A1A1AA"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -263,7 +263,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:tag="title"
-                        android:text="+0"
+                        android:text="UDP"
                         android:textColor="#FFFFFF"
                         android:textSize="24sp"
                         android:textStyle="bold" />
@@ -274,7 +274,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:tag="sub"
-                        android:text="Rate: 0/hr"
+                        android:text="100% RAM"
                         android:textColor="#D4D4D8"
                         android:textSize="11sp" />
                 </LinearLayout>
@@ -506,7 +506,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="monospace"
                         android:scrollHorizontally="true"
-                        android:text="Starting Rauf Glory Pro..."
+                        android:text="Starting Rauf Craftland Pro..."
                         android:textColor="#E4E4E7"
                         android:textSize="10sp" />
                 </HorizontalScrollView>
@@ -735,7 +735,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="monospace"
                     android:scrollHorizontally="true"
-                    android:text="Starting Rauf Glory Pro...\n"
+                    android:text="Starting Rauf Craftland Pro...\n"
                     android:textColor="#E4E4E7"
                     android:textSize="10.5sp" />
             </HorizontalScrollView>
@@ -1217,7 +1217,7 @@
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="8dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="title" android:text="Rauf Glory (100% RAM)" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="title" android:text="Rauf Craftland (100% RAM)" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
                         <TextView android:id="@+id/tvModRamEngine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:tag="sub" android:text="AES-256 Loaded ✓" android:textColor="#D4D4D8" android:textSize="10sp" />
                     </LinearLayout>
                 </LinearLayout>

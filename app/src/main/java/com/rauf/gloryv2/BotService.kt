@@ -342,7 +342,7 @@ class BotService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(
                 CHANNEL_ID,
-                "Rauf Glory Pro Engine",
+                "Rauf Craftland Pro Engine",
                 NotificationManager.IMPORTANCE_LOW
             )
             mgr.createNotificationChannel(ch)
@@ -449,7 +449,7 @@ class BotService : Service() {
         try {
             val pm = getSystemService(PowerManager::class.java)
             if (wakeLock == null) {
-                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RaufGloryPro::EngineLock")
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RaufCraftlandPro::EngineLock")
             }
             if (wakeLock?.isHeld != true) wakeLock?.acquire(24 * 60 * 60 * 1000L)
 
@@ -460,7 +460,7 @@ class BotService : Service() {
                 } else {
                     WifiManager.WIFI_MODE_FULL_HIGH_PERF
                 }
-                wifiLock = wm.createWifiLock(mode, "RaufGloryPro::WifiLock")
+                wifiLock = wm.createWifiLock(mode, "RaufCraftlandPro::WifiLock")
             }
             if (wifiLock?.isHeld != true) wifiLock?.acquire()
         } catch (_: Exception) {
@@ -498,13 +498,13 @@ class BotService : Service() {
                     }
                 }
                 val engineVer = getEngineVersion(applicationContext)
-                val isV2 = (engineVer == ENGINE_V2)
+                val isV2 = false
                 val dataDir = if (isV2) File(filesDir, "bot_data/tom_v2") else File(filesDir, "bot_data")
                 val assetsZip = if (isV2) "tom_assets.zip" else "bot_assets.zip"
                 val rgxName = if (isV2) "tom_core.rgx" else "bot_core.rgx"
-                val label = if (isV2) "V2 (Guild Web)" else "V1 (BR Rank Pro)"
+                val label = "Craftland UDP + Guest Gen"
 
-                appendLog("\u001B[38;5;45m[*] Preparing Rauf Glory Pro [$label]...\u001B[0m")
+                appendLog("\u001B[38;5;45m[*] Preparing Rauf Craftland Pro [$label]...\u001B[0m")
                 extractRuntimeAssets(dataDir, assetsZip)
 
                 if (!Python.isStarted()) {
@@ -546,7 +546,7 @@ class BotService : Service() {
                 }
             }
         }.apply {
-            name = "RaufGloryProThread"
+            name = "RaufCraftlandProThread"
             isDaemon = true
             start()
         }

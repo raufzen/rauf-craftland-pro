@@ -559,7 +559,7 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "No logs to copy", Toast.LENGTH_SHORT).show()
             } else {
                 val cm = getSystemService(ClipboardManager::class.java)
-                cm.setPrimaryClip(ClipData.newPlainText("Rauf Glory Logs", plain))
+                cm.setPrimaryClip(ClipData.newPlainText("Rauf Craftland Logs", plain))
                 Toast.makeText(this, "Logs copied to clipboard", Toast.LENGTH_SHORT).show()
             }
         }
@@ -737,42 +737,28 @@ class MainActivity : AppCompatActivity() {
                     val body = conn.inputStream.bufferedReader().readText()
                     conn.disconnect()
                     val j = JSONObject(body)
-                    var glory = j.optInt("total_glory", 0)
-                    val clansObj = j.optJSONObject("clans")
-                    if (clansObj != null) {
-                        var clanGained = 0
-                        val keys = clansObj.keys()
-                        while (keys.hasNext()) {
-                            val c = clansObj.optJSONObject(keys.next())
-                            if (c != null) {
-                                clanGained += maxOf(c.optInt("total_gained", 0), c.optInt("weekly_gained", 0))
-                            }
-                        }
-                        if (clanGained > glory) glory = clanGained
-                    }
-                    val matches = j.optInt("total_matches", 0)
-                    val active = j.optInt("total_active_matches", 0)
-                    val started = j.optInt("total_matches_started", 0)
-                    val online = j.optInt("total_online", 0)
                     val totalAcc = j.optInt("total_accounts", 0)
-                    val exp = j.optInt("total_gained_exp", 0)
-                    val expHr = j.optInt("exp_per_hour", 0)
+                    val runningCraft = j.optBoolean("running_craft", false)
+                    val generating = j.optBoolean("generating", false)
+                    val targetMatches = j.optInt("matches_target", 600)
+                    val mapCode = j.optString("map_code", "").ifEmpty { "DEFAULT" }
                     val upSec = j.optInt("uptime", 0)
                     val h = upSec / 3600
                     val m = (upSec % 3600) / 60
                     val s = upSec % 60
                     val upStr = String.format("%02d:%02d:%02d", h, m, s)
+                    val craftState = if (runningCraft) "BOOSTING" else if (generating) "GEN" else "IDLE"
 
                     runOnUiThread {
                         if (isFinishing || isDestroyed) return@runOnUiThread
-                        tvStatGlory.text = glory.toString()
-                        tvStatMatches.text = "Matches: $matches"
-                        tvStatActive.text = active.toString()
-                        tvStatStarted.text = "Started: $started"
-                        tvStatBots.text = "$online/$totalAcc"
+                        tvStatGlory.text = totalAcc.toString()
+                        tvStatMatches.text = "Status: $craftState"
+                        tvStatActive.text = targetMatches.toString()
+                        tvStatStarted.text = "Map: $mapCode"
+                        tvStatBots.text = craftState
                         tvStatUptime.text = "Uptime: $upStr"
-                        tvStatExp.text = "+$exp"
-                        tvStatExpRate.text = "Rate: $expHr/hr"
+                        tvStatExp.text = "UDP"
+                        tvStatExpRate.text = "100% RAM"
                     }
                 } else {
                     conn.disconnect()
@@ -874,7 +860,7 @@ class MainActivity : AppCompatActivity() {
             .sorted()
             .toList()
 
-        val labels = mutableListOf("Built-in Rauf Glory Pro (100% RAM)")
+        val labels = mutableListOf("Built-in Rauf Craftland Pro (100% RAM)")
         val values = mutableListOf(BotService.BUILTIN_RAM_ENTRY)
         for (s in customScripts) {
             labels.add(s)
@@ -948,17 +934,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun showBackgroundTutorial() {
         val msg = """
-            To keep Rauf Glory Pro running 24/7 in background (even when minimized or after Clear All Apps on Xiaomi/Redmi/Android):
+            To keep Rauf Craftland Pro running 24/7 in background (even when minimized or after Clear All Apps on Xiaomi/Redmi/Android):
 
             1. UNRESTRICTED BATTERY
                Tap 'Unrestrict Battery' -> Select 'No restrictions'.
 
             2. ENABLE AUTOSTART (Xiaomi / MIUI / HyperOS)
-               Tap 'MIUI Autostart' -> Turn ON Autostart for Rauf Glory Pro.
+               Tap 'MIUI Autostart' -> Turn ON Autostart for Rauf Craftland Pro.
 
             3. LOCK APP IN RECENTS (Important!)
                • Open Recent Apps (square/swipe up)
-               • Long-press 'Rauf Glory Pro' card
+               • Long-press 'Rauf Craftland Pro' card
                • Tap the Lock (🔒) icon
                Now 'Clear All Apps' will NEVER close your bot!
         """.trimIndent()
@@ -1241,7 +1227,7 @@ class MainActivity : AppCompatActivity() {
     private fun confirmRestartAndResetApp() {
         AlertDialog.Builder(this)
             .setTitle("Restart App & Reset Bots?")
-            .setMessage("This will stop all active bots, clear temporary bot/guild/team session files, and restart Rauf Glory Pro cleanly.")
+            .setMessage("This will stop all active bots, clear temporary bot/guild/team session files, and restart Rauf Craftland Pro cleanly.")
             .setPositiveButton("Restart Now") { _, _ ->
                 BotService.userStoppedExplicitly = true
                 startService(Intent(this, BotService::class.java).setAction(BotService.ACTION_STOP))
@@ -1278,25 +1264,20 @@ class MainActivity : AppCompatActivity() {
 
     private fun showTutorialDialog() {
         val msg = """
-            1. Choose Engine (Settings):
-               • V1 (BR Rank Pro) or V2 (Guild Web Dashboard).
-            
-            2. Start Engine & Open Web UI:
+            1. Start Craftland Engine:
                • Tap Start Engine on Home, then open the Web UI tab (127.0.0.1:20000).
             
-            3. Select Country & 1–10 Bots:
-               • Pick from 20 Server Countries (IND, BD, BR, TR, MX, etc.).
-               • Enter your Guild ID and select 1 to 10 bots.
+            2. Generate Guest Accounts:
+               • In Web UI Step 1, select Region (IND / BD) and Count, then tap Generate Guest Accounts (saved to accounts.json automatically).
             
-            4. Live Dashboard & Anti-Ban:
-               • Home cards update live every 2s (Glory, Online Bots, Matches).
-               • Safe 2-match concurrency cap keeps bots running toward 10,000+ glory.
+            3. Boost Craftland Map Points:
+               • In Web UI Step 2, enter your Craftland Map Code (36-char or #FREEFIRE...), Delay, Total Matches, and Lifetime, then tap Start Craftland Boost.
             
-            5. Full Restart & Reset:
-               • Use 'Restart & Reset Bots' on Home anytime to wipe active sessions and restart fresh.
+            4. Terminal Mode (Optional):
+               • You can also use Terminal tab (1 = Guest Gen, 2 = Craftland UDP Bot, 3 = Single Test).
         """.trimIndent()
         AlertDialog.Builder(this)
-            .setTitle("📖 How to Use Rauf Glory Pro")
+            .setTitle("📖 How to Use Rauf Craftland Pro")
             .setMessage(msg)
             .setPositiveButton("Got It!", null)
             .show()
